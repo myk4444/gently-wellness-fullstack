@@ -8,6 +8,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
+import mongoose from "mongoose";
 
 // Load environment variables
 dotenv.config();
@@ -38,7 +39,16 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`Gently server running on port ${PORT}`);
-});
+// Connect to MongoDB and start the server
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log("MongoDB connected successfully.");
+
+        app.listen(PORT, () => {
+            console.log(`Gently server running on port ${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("MongoDB connection failed:", error.message);
+        process.exit(1);
+    });
