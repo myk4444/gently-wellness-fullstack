@@ -11,6 +11,7 @@ import cors from "cors";
 import helmet from "helmet";
 import mongoose from "mongoose";
 import { rateLimit } from "express-rate-limit";
+import journalRoutes from "./routes/journalRoutes.js";
 
 // Load environment variables
 dotenv.config();
@@ -54,6 +55,9 @@ app.use("/api/auth/login", authLimiter);
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Wellness journal routes
+app.use("/api/journals", journalRoutes);
 
 // API welcome route
 app.get("/", (req, res) => {
