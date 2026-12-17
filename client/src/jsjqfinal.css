@@ -616,3 +616,242 @@ inside a centered rounded panel that resembles a mobile app.
         min-height: 820px;
     }
 }
+
+/* ========================================
+   PERSONAL WELLNESS DASHBOARD
+======================================== */
+
+.dashboard-screen {
+    gap: 24px;
+    padding: 30px 24px;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dashboard-logo {
+    width: 110px;
+    height: auto;
+    filter: brightness(0) saturate(100%)
+        invert(76%) sepia(35%) saturate(700%)
+        hue-rotate(120deg);
+}
+
+.logout-button {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--secondary-text-color);
+    font-family: var(--body-font);
+    cursor: pointer;
+}
+
+.dashboard-welcome {
+    display: grid;
+    gap: 10px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--primary-text-color);
+}
+
+.dashboard-welcome p {
+    color: var(--secondary-text-color);
+    line-height: 1.6;
+}
+
+.journal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.dashboard-screen h2,
+.reflection-label {
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold-color);
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mood-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 78px;
+    padding: 10px 2px;
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    color: var(--secondary-text-color);
+    font-family: var(--body-font);
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.mood-emoji {
+    font-size: 1.6rem;
+}
+
+.mood-button:hover,
+.mood-button.selected {
+    background: rgba(73, 200, 189, 0.12);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.reflection-input {
+    width: 100%;
+    min-height: 130px;
+    padding: 16px;
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    color: var(--primary-text-color);
+    font-family: var(--body-font);
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.reflection-input::placeholder {
+    color: var(--secondary-text-color);
+}
+
+.reflection-input:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.character-count {
+    margin-top: -8px;
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--secondary-text-color);
+}
+
+.journal-message {
+    padding: 12px;
+    background: rgba(73, 200, 189, 0.08);
+    border-radius: 10px;
+    color: var(--primary-text-color);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.journal-form .secondary-button {
+    margin-top: 0;
+}
+
+.journal-history {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.journal-empty {
+    color: var(--secondary-text-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.journal-card {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    background: rgba(73, 200, 189, 0.06);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+}
+
+.journal-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.journal-mood {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.journal-card time {
+    font-size: 0.75rem;
+    color: var(--secondary-text-color);
+}
+
+.journal-reflection {
+    color: var(--primary-text-color);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.journal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.journal-edit-button,
+.journal-delete-button {
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.journal-edit-button {
+    color: var(--accent-color);
+}
+
+.journal-delete-button {
+    color: #ff9b9b;
+}
+
+.dashboard-screen button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.dashboard-screen button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dashboard-footer {
+    margin-top: auto;
+    padding: 16px 0 8px;
+    color: var(--secondary-text-color);
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
