@@ -20,6 +20,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5001;
 
+// Trust Render's reverse proxy in production
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 // Security and middleware
 app.use(helmet());
 app.use(cors({
