@@ -10,7 +10,10 @@ The application combines a calming user experience with secure authentication, d
 
 ## 🔗 Project Links
 
-- Live Full-Stack Application: Coming soon
+- Live Full-Stack Application: [Gently Wellness App](https://gently-wellness.onrender.com/)
+- Live Backend API: [Gently Wellness API](https://gently-wellness-api.onrender.com/)
+- API Health Check: [Gently API Health](https://gently-wellness-api.onrender.com/api/health)
+- Full-Stack GitHub Repository: [WEBD 172 Gently](https://github.com/myk4444/gently-wellness-fullstack)
 - Original Frontend Application: [Gently Wellness App](https://myk4444.github.io/gently-wellness-app/)
 - Original GitHub Repository: [WEBD 164 Gently](https://github.com/myk4444/gently-wellness-app)
 - Design Portfolio: [Gently Mobile App Design](https://www.miyukiboulware.com/gently-mobile-app-design)
@@ -73,6 +76,8 @@ This project demonstrates the transition from interaction design and frontend de
 | Database Management | MongoDB Compass |
 | Code Quality | ESLint |
 | AI-Assisted Development | ChatGPT |
+| Cloud Database | MongoDB Atlas |
+| Deployment | Render |
 
 ## 🏗️ Application Architecture
 
@@ -137,6 +142,11 @@ gently-wellness-fullstack/
 ### 1. Obtain the Project
 
 Clone the full-stack project repository and open the project folder in your preferred code editor.
+
+```bash
+git clone https://github.com/myk4444/gently-wellness-fullstack.git
+cd gently-wellness-fullstack
+```
 
 ### 2. Install Backend Dependencies
 
@@ -211,6 +221,7 @@ http://localhost:5173
 | `MONGODB_URI` | MongoDB connection string |
 | `JWT_SECRET` | Secret used to sign and verify authentication tokens |
 | `CLIENT_URL` | Allowed frontend origin for CORS |
+| `NODE_ENV` | Production mode enables the configured trusted proxy setting |
 
 ### Frontend
 
@@ -324,6 +335,49 @@ npm run build
 
 Both commands completed successfully during local testing.
 
+## 🌐 Production Deployment
+
+The full-stack Gently Wellness App was successfully deployed on December 17, 2026.
+
+| Component | Hosting Platform |
+| --- | --- |
+| React Frontend | Render Static Site |
+| Express Backend | Render Web Service |
+| MongoDB Database | MongoDB Atlas |
+| Source Code | GitHub |
+
+### Deployment Configuration
+
+| Setting | Frontend | Backend |
+| --- | --- | --- |
+| Root directory | `client` | `server` |
+| Build command | `npm ci && npm run build` | `npm ci` |
+| Publish directory | `dist` | Not applicable |
+| Start command | Not applicable | `npm start` |
+
+The frontend uses `VITE_API_URL=https://gently-wellness-api.onrender.com`. The backend uses `CLIENT_URL=https://gently-wellness.onrender.com` and securely configured database and JWT environment variables. Actual credentials are not included in the repository.
+
+MongoDB Atlas provides persistent cloud storage. The database connection uses a database-specific read/write account and network access restrictions.
+
+### Production Verification
+
+| Test | Result |
+| --- | --- |
+| Frontend and backend deployment | Passed |
+| MongoDB Atlas connection | Passed |
+| User registration and onboarding | Passed |
+| User login and logout | Passed |
+| Create journal entry | Passed |
+| Read journal entries | Passed |
+| Update journal entry | Passed |
+| Delete journal entry | Passed |
+| Database persistence across login sessions | Passed |
+| Automatic backend redeployment from GitHub | Passed |
+
+Production configuration includes HTTPS, environment-based secrets, CORS restrictions, and a conditional Express trusted proxy setting for rate limiting. The backend redeployed successfully after the proxy change, and no new proxy warnings were visible in the latest reviewed logs. Independent verification of production proxy hop count and rate-limiting behavior remains a future testing task.
+
+**Note:** The backend is hosted on Render's free tier. Please allow 50 seconds or more for the initial request if the server has been inactive.
+
 ## 🎨 Design Philosophy
 
 Gently was designed around simplicity, emotional comfort, and mindful interaction.
@@ -365,7 +419,8 @@ AI-generated suggestions were reviewed, implemented, and tested incrementally to
 - Password recovery and email verification are not yet available.
 - User profile management is not yet implemented.
 - Automated test coverage has not yet been implemented.
-- Production deployment and verification are pending.
+- The backend uses Render’s free tier, which may require 50 seconds or more to respond after inactivity.
+- Production rate-limiting behavior and proxy configuration have not been independently verified under load.
 
 Gently is an educational wellness application and is not intended to provide medical advice, diagnosis, or mental health treatment.
 
