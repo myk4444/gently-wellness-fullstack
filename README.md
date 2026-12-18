@@ -75,7 +75,7 @@ This project demonstrates the transition from interaction design and frontend de
 | API Testing | Postman |
 | Database Management | MongoDB Compass |
 | Code Quality | ESLint |
-| AI-Assisted Development | ChatGPT |
+| AI-Assisted Development | AI development assistant |
 | Cloud Database | MongoDB Atlas |
 | Deployment | Render |
 
@@ -399,7 +399,7 @@ The full-stack version preserves the original mobile-first design, custom illust
 
 ## 🤖 AI-Assisted Development
 
-ChatGPT was used as a development assistant throughout this project to support:
+An AI development assistant was used throughout this project to support:
 
 - Application architecture and planning
 - React component development
